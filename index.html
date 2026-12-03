@@ -455,6 +455,23 @@
   .final .lede{ margin:0 auto 30px; }
   .final-cta{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
 
+  /* ---------------- VERIFY ---------------- */
+  .vf-key{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; border:1px solid rgba(255,140,50,.45); border-radius:16px;
+    padding:16px 20px; background:linear-gradient(180deg,rgba(255,106,26,.08),rgba(255,106,26,.02)); margin:0 0 14px; }
+  .vf-key .k{ font:600 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent-2); }
+  .vf-key .fpr{ font:700 clamp(14px,1.9vw,19px)/1.4 var(--mono); color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; background:none; padding:0; }
+  .vf-src{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; }
+  .vf-src a{ font:500 12.5px var(--mono); border:1px solid var(--line); border-radius:8px; padding:6px 10px; background:rgba(255,255,255,.015); color:var(--muted); }
+  .vf-src a:hover{ color:var(--straw); border-color:var(--line-2); }
+  .vf-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+  .vf-col h3{ font:700 16px var(--sans); margin:0 0 10px; }
+  .vf-col .opt-eg{ white-space:pre-wrap; overflow-wrap:anywhere; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+  .vf-notes{ display:grid; gap:10px; margin-top:18px; max-width:980px; }
+  .vf-notes .cf-note{ font-size:14.5px; }
+  .trust > a{ font:500 12.5px var(--mono); color:var(--accent-2); border:1px solid rgba(255,140,50,.45); border-radius:8px; padding:5px 10px; background:rgba(255,106,26,.06); }
+  .trust > a:hover{ color:var(--straw); }
+  .final .vf-link{ display:inline-block; margin-top:18px; font-weight:700; font-size:14.5px; }
+  @media (max-width:900px){ .vf-grid{ grid-template-columns:minmax(0,1fr); } }
   footer{ margin-top:80px; border-top:1px solid var(--line); padding:30px 0 56px; }
   .foot-inner{ display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center; font-size:13.5px; color:var(--faint); }
   .foot-inner a{ color:var(--muted); }
@@ -833,6 +850,7 @@
         <a href="#gpus"><span class="en">Supported GPUs</span><span class="ru">Поддержка карт</span></a>
         <a href="#config"><span class="en">Configurator</span><span class="ru">Конфигуратор</span></a>
         <a href="#options"><span class="en">Flags</span><span class="ru">Флаги</span></a>
+        <a href="#verify"><span class="en">Verify download</span><span class="ru">Проверка подлинности</span></a>
         <a href="#community"><span class="en">Community</span><span class="ru">Сообщество</span></a>
         <a href="https://github.com/0xHashRaptor/ForgeMiner">GitHub</a>
         <a class="btn solid lg" href="https://github.com/0xHashRaptor/ForgeMiner/releases/latest">
@@ -868,6 +886,7 @@
         <div class="trust">
           <span>Windows · Linux · HiveOS · Docker</span>
           <span><span class="en">Built-in overclock &amp; dashboard</span><span class="ru">Встроенный разгон и дашборд</span></span>
+          <a href="#verify"><span class="en">✓ Signed releases · how to verify</span><span class="ru">✓ Релизы подписаны · как проверить</span></a>
         </div>
       </div>
 
@@ -1518,6 +1537,57 @@
     </div>
   </section>
 
+  <!-- VERIFY YOUR DOWNLOAD -->
+  <section id="verify">
+    <div class="wrap">
+      <div class="sec-tag"><span class="en">Verify your download</span><span class="ru">Проверка подлинности</span></div>
+      <h2>
+        <span class="en">Make sure it is the real ForgeMiner.</span>
+        <span class="ru">Убедитесь, что это настоящий ForgeMiner.</span>
+      </h2>
+      <p class="sec-lede">
+        <span class="en">Every release from v2.1.3 carries <code>SHA256SUMS</code> (checksums of the files), <code>SHA256SUMS.asc</code> (the developer's GPG signature) and the public key <code>forge-signing-key.asc</code>. Two steps prove that the archive arrived whole and was built by us. Every release tag from v1.0.0 is signed with the same key, and GitHub marks it Verified.</span>
+        <span class="ru">В каждом релизе с v2.1.3 лежат <code>SHA256SUMS</code> (контрольные суммы файлов), <code>SHA256SUMS.asc</code> (GPG-подпись разработчика) и открытый ключ <code>forge-signing-key.asc</code>. Два шага доказывают, что архив скачан целым и собран нами. Все теги релизов начиная с v1.0.0 подписаны тем же ключом, и GitHub отмечает их как Verified.</span>
+      </p>
+      <div class="vf-key">
+        <span class="k"><span class="en">Key fingerprint</span><span class="ru">Отпечаток ключа</span></span>
+        <code class="fpr">3985 CC1C 2B65 7C36 FEE7  4F17 03C4 0456 C248 D046</code>
+      </div>
+      <div class="vf-src">
+        <a href="forge-signing-key.asc" download>forgeminer.org/forge-signing-key.asc</a>
+        <a href="https://github.com/0xHashRaptor.gpg">github.com/0xHashRaptor.gpg</a>
+        <a href="https://github.com/0xHashRaptor/ForgeMiner/releases/latest"><span class="en">forge-signing-key.asc in every release</span><span class="ru">forge-signing-key.asc в каждом релизе</span></a>
+      </div>
+      <div class="vf-grid">
+        <div class="vf-col">
+          <h3>Linux · HiveOS</h3>
+          <div class="opt-eg"><span class="c-dim"><span class="en"># 1. checksum: the archive, SHA256SUMS and SHA256SUMS.asc in one folder</span><span class="ru"># 1. контрольная сумма: архив, SHA256SUMS и SHA256SUMS.asc в одной папке</span></span>
+<span class="c-cmd">sha256sum</span> -c SHA256SUMS --ignore-missing
+
+<span class="c-dim"><span class="en"># 2. signature: import the key once, then check</span><span class="ru"># 2. подпись: ключ импортировать один раз, потом проверить</span></span>
+<span class="c-cmd">gpg</span> --import forge-signing-key.asc
+<span class="c-dim"><span class="en"># or straight from GitHub:</span><span class="ru"># или прямо с GitHub:</span></span>
+<span class="c-cmd">curl</span> -s https://github.com/0xHashRaptor.gpg | <span class="c-cmd">gpg</span> --import
+<span class="c-cmd">gpg</span> --verify SHA256SUMS.asc SHA256SUMS</div>
+        </div>
+        <div class="vf-col">
+          <h3>Windows · PowerShell</h3>
+          <div class="opt-eg"><span class="c-dim"><span class="en"># 1. checksum: compare with this file's line in SHA256SUMS (letter case does not matter)</span><span class="ru"># 1. контрольная сумма: сравните со строкой этого файла в SHA256SUMS (регистр букв не важен)</span></span>
+<span class="c-cmd">Get-FileHash</span> .\ForgeMiner-<span data-ver>2.1.3</span>-windows.zip -Algorithm SHA256
+
+<span class="c-dim"><span class="en"># 2. signature: install Gpg4win (gpg4win.org), then the same two commands</span><span class="ru"># 2. подпись: поставьте Gpg4win (gpg4win.org), дальше те же две команды</span></span>
+<span class="c-cmd">gpg</span> --import forge-signing-key.asc
+<span class="c-cmd">gpg</span> --verify SHA256SUMS.asc SHA256SUMS</div>
+        </div>
+      </div>
+      <div class="vf-notes">
+        <div class="cf-note"><span class="en">Expected: <b>OK</b> next to the archive, then <b>Good signature</b> from ForgeMiner (0xHashRaptor) with the fingerprint above. The line «This key is not certified with a trusted signature» is normal for a key you have just imported: what counts is the fingerprint.</span><span class="ru">Должно получиться: <b>OK</b> напротив архива, затем <b>Good signature</b> от ForgeMiner (0xHashRaptor) и отпечаток как выше. Строка «This key is not certified with a trusted signature» нормальна для только что импортированного ключа: главное, чтобы совпал отпечаток.</span></div>
+        <div class="cf-note w"><span class="en">If the signature does not check out or the fingerprint is different, the file is not ours: do not run it, and tell us in the <a href="https://t.me/ForgeMinerChat">Telegram chat</a> or on <a href="https://discord.gg/CyU6ASQWSy">Discord</a>.</span><span class="ru">Если подпись не проходит или отпечаток другой — это не наш файл: не запускайте его и напишите нам в <a href="https://t.me/ForgeMinerChat">Telegram-чат</a> или в <a href="https://discord.gg/CyU6ASQWSy">Discord</a>.</span></div>
+        <div class="cf-note"><span class="en">Releases before v2.1.3 have a signed tag only: look for Verified next to the tag on GitHub.</span><span class="ru">У релизов до v2.1.3 подписан только тег: смотрите отметку Verified у тега на GitHub.</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FINAL CTA + COMMUNITY -->
   <section class="final" id="community">
     <div class="wrap">
@@ -1537,6 +1607,8 @@
           <span class="en">Read the docs</span><span class="ru">Документация</span>
         </a>
       </div>
+
+      <a class="vf-link" href="#verify"><span class="en">How to check that the download is genuine →</span><span class="ru">Как проверить, что загрузка настоящая →</span></a>
 
       <div class="chan-head"><span class="en">Releases, help and the crowd</span><span class="ru">Релизы, помощь и сообщество</span></div>
       <div class="chan">
@@ -1581,7 +1653,8 @@
         <a href="https://github.com/0xHashRaptor/ForgeMiner">GitHub</a> ·
         <a href="https://t.me/ForgeMiner">Telegram</a> ·
         <a href="https://discord.gg/CyU6ASQWSy">Discord</a> ·
-        <a href="https://hub.docker.com/r/hashraptor/forge">Docker Hub</a>
+        <a href="https://hub.docker.com/r/hashraptor/forge">Docker Hub</a> ·
+        <a href="#verify"><span class="en">Verify download</span><span class="ru">Проверка подлинности</span></a>
       </div>
     </div>
   </footer>
